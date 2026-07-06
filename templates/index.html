@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}
+SalarySense AI
+{% endblock %}
+
+{% block content %}
+
+<div class="text-center py-5">
+
+    <div style="font-size: 90px;">🐕‍🦺</div>
+
+    <h1 class="mt-2" style="font-size: 2.6rem;">Welcome to SalarySense AI</h1>
+
+    <p class="lead mt-3" style="max-width: 600px; margin: 0 auto; color: var(--paw-brown);">
+        Your friendly AI companion for predicting salaries with Machine Learning.
+        Fast, accurate, and loyal — just like a good dog. 🐾
+    </p>
+
+    <div class="mt-4">
+        {% if session.get('user_id') %}
+        <a href="/predict" class="btn btn-success btn-lg px-4 me-2">🔮 Predict Salary</a>
+        <a href="/dashboard" class="btn btn-nav btn-lg px-4">📊 Dashboard</a>
+        {% else %}
+        <a href="/register" class="btn btn-success btn-lg px-4 me-2">🐾 Get Started</a>
+        <a href="/login" class="btn btn-nav btn-lg px-4">Login</a>
+        {% endif %}
+    </div>
+
+</div>
+
+<div class="row mt-5">
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center h-100">
+            <div style="font-size: 40px;">🎯</div>
+            <h5 class="mt-2">Accurate Predictions</h5>
+            <p class="text-muted">Powered by a trained ML model on real salary data.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center h-100">
+            <div style="font-size: 40px;">📜</div>
+            <h5 class="mt-2">Track Your History</h5>
+            <p class="text-muted">Every prediction is saved so you can compare over time.</p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center h-100">
+            <div style="font-size: 40px;">🐶</div>
+            <h5 class="mt-2">Friendly & Simple</h5>
+            <p class="text-muted">Clean, easy-to-use interface anyone can navigate.</p>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

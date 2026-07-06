@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | SalarySense AI
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">🐕 Dashboard</h1>
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center">
+            <h5>Total Predictions</h5>
+            <h2>{{ total_predictions }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center">
+            <h5>Registered Users</h5>
+            <h2>{{ total_users }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card p-4 text-center">
+            <h5>Average Salary</h5>
+            <h2>${{ avg_salary }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<div class="card mt-4 p-4">
+    <h3>🐾 Welcome to SalarySense AI</h3>
+    <p>
+        This dashboard shows real-time salary prediction stats powered by Machine Learning.
+    </p>
+
+    <div class="d-flex gap-2 mt-3">
+        <a href="/predict" class="btn btn-success">🔮 New Prediction</a>
+        <a href="/history" class="btn btn-nav">📜 View History</a>
+    </div>
+</div>
+
+{% endblock %}

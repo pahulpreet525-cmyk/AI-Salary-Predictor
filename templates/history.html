@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}
+History | SalarySense AI
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">🐕 Prediction History</h1>
+
+{% if predictions|length == 0 %}
+
+<div class="card p-4 text-center">
+    <h4>No predictions yet!</h4>
+    <p>Go make your first salary prediction 🐾</p>
+    <a href="/predict" class="btn btn-success">Predict Now</a>
+</div>
+
+{% else %}
+
+<div class="card p-4">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Department</th>
+                    <th>Education</th>
+                    <th>Experience</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>City</th>
+                    <th>Predicted Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for p in predictions %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ p.department }}</td>
+                    <td>{{ p.education }}</td>
+                    <td>{{ p.experience }} yrs</td>
+                    <td>{{ p.age }}</td>
+                    <td>{{ p.gender }}</td>
+                    <td>{{ p.city }}</td>
+                    <td><strong>${{ "%.2f"|format(p.salary) }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

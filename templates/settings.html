@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}
+Settings | SalarySense AI
+{% endblock %}
+
+{% block content %}
+
+<h1 class="mb-4">⚙️ Settings</h1>
+
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card p-4">
+
+            <h4 class="mb-3">Account Settings</h4>
+
+            <p class="text-muted">
+                Full profile editing (change name, password, avatar) is coming soon 🐾
+            </p>
+
+            <hr>
+
+            <h5>Preferences</h5>
+
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" disabled>
+                <label class="form-check-label">Email notifications (coming soon)</label>
+            </div>
+
+            <div class="form-check form-switch mb-3">
+                <input class="form-check-input" type="checkbox" disabled>
+                <label class="form-check-label">Dark mode (coming soon)</label>
+            </div>
+
+            <a href="/logout" class="btn btn-paw">Logout</a>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}
